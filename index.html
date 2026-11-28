@@ -7,75 +7,89 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eaf0f1;--card:#f7fafa;--ink:#26343a;--muted:#667a81;
-  --accent:#357a88;--soft:#d9eaec;--line:#d0dde0;--ring-bg:#cfdfe2;
+  --bg:#f2f4f8;--card:#ffffff;--ink:#1b2437;--muted:#5d6779;
+  --accent:#14305c;--gold:#b08d3c;--soft:#e6eaf2;--line:#d5dbe6;--ring-bg:#dde3ee;
+  --head:#14305c;--on:#ffffff;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#172226;--card:#1e2d32;--ink:#e3eef0;--muted:#8da2a8;
-    --accent:#7cc0cc;--soft:#24383e;--line:#2c4249;--ring-bg:#2b434a;color-scheme:dark;
+    --bg:#0f1727;--card:#16213a;--ink:#e8ecf5;--muted:#9aa6bd;
+    --accent:#8fb2e8;--gold:#d9b765;--soft:#1e2c4a;--line:#2b3b5e;--ring-bg:#26365a;
+    --head:#0b1428;--on:#0f1727;
+    color-scheme:dark;
   }
 }
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
   font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;line-height:1.6}
-main{max-width:560px;margin:0 auto;padding:22px 18px 48px}
-h1{font-size:1.5rem;font-weight:600;margin:6px 0 4px}
-.sub{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+.top{background:var(--head);color:#fff;border-bottom:4px solid var(--gold)}
+.top div{max-width:560px;margin:0 auto;padding:22px 18px 20px}
+.top h1{font-size:1.5rem;font-weight:600;margin:0 0 2px}
+.top p{margin:0;color:#d9c48f;font-size:.92rem}
+main{max-width:560px;margin:0 auto;padding:22px 18px 40px}
 
-.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;margin-bottom:22px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px;margin-bottom:22px}
 .seg button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:500;
-  padding:9px 0;border-radius:11px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(20,40,50,.12)}
+  padding:9px 0;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(20,40,80,.15)}
 
-.result{display:flex;align-items:center;gap:20px;background:var(--card);border-radius:24px;padding:22px;margin-bottom:26px}
+.result{display:flex;align-items:center;gap:20px;background:var(--card);border:1px solid var(--line);
+  border-top:3px solid var(--gold);border-radius:16px;padding:22px;margin-bottom:26px}
 .ring{position:relative;width:132px;height:132px;flex:none}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:11;stroke-linecap:round}
 .ring .bg{stroke:var(--ring-bg)}
 .ring .fg{stroke:var(--accent);stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset .6s ease}
-.ring .num{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.num b{font-size:2.1rem;font-weight:600;line-height:1.1;direction:ltr}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.num b{font-size:2.1rem;font-weight:600;line-height:1.1;direction:ltr;color:var(--accent)}
 .num span{font-size:.78rem;color:var(--muted)}
 .meta{flex:1;min-width:0}
 .meta p{margin:0 0 6px;color:var(--muted);font-size:.92rem}
 .meta p strong{color:var(--ink);font-weight:600;direction:ltr;unicode-bidi:isolate}
-.msg{color:var(--accent)!important;font-weight:500;margin-top:10px!important}
+.msg{color:var(--accent)!important;font-weight:600;margin-top:10px!important}
 
-h2{font-size:1.05rem;font-weight:600;margin:0 0 6px}
+h2{font-size:1.05rem;font-weight:600;margin:0 0 6px;color:var(--accent)}
 .head,.row{display:grid;grid-template-columns:1fr 84px 64px 34px;gap:8px;align-items:center}
 .head{color:var(--muted);font-size:.8rem;padding:0 2px 6px}
 .row{padding:10px 0;border-top:1px solid var(--line)}
 input,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);
-  border-radius:11px;padding:9px 10px;width:100%;min-width:0}
+  border-radius:10px;padding:9px 10px;width:100%;min-width:0}
+select[data-f="grade"]{direction:ltr;text-align-last:center}
 input::placeholder{color:var(--muted);opacity:.8}
-input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-color:transparent}
-.del{border:0;background:transparent;color:var(--muted);font-size:1.3rem;cursor:pointer;border-radius:10px;height:36px}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px}
+.del{border:0;background:transparent;color:var(--muted);font-size:1.3rem;cursor:pointer;border-radius:8px;height:36px}
 .del:hover{background:var(--soft);color:var(--ink)}
 .add{width:100%;margin-top:6px;padding:12px;border:1.5px dashed var(--accent);background:transparent;
-  color:var(--accent);font:inherit;font-weight:500;border-radius:14px;cursor:pointer}
+  color:var(--accent);font:inherit;font-weight:500;border-radius:12px;cursor:pointer}
 .add:hover{background:var(--soft)}
 
-details{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
-summary{cursor:pointer;font-weight:600;list-style:none}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:600;list-style:none;color:var(--accent)}
 summary::-webkit-details-marker{display:none}
-summary::before{content:"＋ ";color:var(--accent)}
+summary::before{content:"＋ ";color:var(--gold)}
 details[open] summary::before{content:"－ "}
 .prev{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .prev label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+.need{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-weight:500}
+.hint{color:var(--muted);font-size:.82rem;margin:10px 0 0}
 .empty{color:var(--muted);text-align:center;padding:16px 0}
 
-.quote{text-align:center;color:var(--accent);font-weight:500;margin:40px 0 0}
-.credit{text-align:center;color:var(--muted);font-size:.85rem;margin:6px 0 0}
+.quote{text-align:center;color:var(--muted);margin:34px 0 6px;font-size:.95rem}
+.credit{text-align:center;color:var(--gold);font-size:.85rem;margin:0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 @media (max-width:380px){.result{flex-direction:column;text-align:center}.head,.row{grid-template-columns:1fr 78px 58px 30px}}
+@media (prefers-reduced-motion:reduce){.ring .fg{transition:none}}
 </style>
 </head>
 <body>
-<main>
-  <h1>حاسبة المعدل</h1>
-  <p class="sub">أدخلي موادك وشوفي معدلك يتحدث مباشرة.</p>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header class="top"><div>
+  <h1>حاسبة المعدل الأكاديمي</h1>
+  <p>أدخلي موادك وشوفي معدلك يتحدث مباشرة</p>
+</div></header>
 
+<main>
   <div class="seg" role="group" aria-label="نظام المعدل">
     <button type="button" data-scale="5" aria-pressed="true">من 5</button>
     <button type="button" data-scale="4" aria-pressed="false">من 4</button>
@@ -109,7 +123,17 @@ details[open] summary::before{content:"－ "}
     </div>
   </details>
 
-  <p class="quote">كل ساعة تتعبين فيها اليوم، تبني مستقبلك بكرة ✨</p>
+  <details>
+    <summary>كم أحتاج؟ (معدلك المستهدف)</summary>
+    <div class="prev">
+      <div><label for="tg">المعدل التراكمي المطلوب</label><input id="tg" type="number" inputmode="decimal" step="0.01" min="0" placeholder="مثال: 4.75"></div>
+      <div><label for="nh">ساعات الفصل القادم</label><input id="nh" type="number" inputmode="numeric" min="1" placeholder="مثال: 15"></div>
+    </div>
+    <p class="need" id="need" hidden></p>
+    <p class="hint">الحساب يعتمد على موادك الحالية ومعدلك وساعاتك السابقة.</p>
+  </details>
+
+  <p class="quote">كل ساعة تذاكرينها اليوم تصنع فرقاً في معدلك غداً 🌟</p>
   <p class="credit">صُمم بواسطة Ghala Alsuhaimy 🌸</p>
 </main>
 
@@ -125,15 +149,33 @@ let rows = [
   {name:"", grade:"A", hours:2}
 ];
 const $ = id => document.getElementById(id);
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+/* ---------- حفظ واسترجاع ---------- */
+function save(){
+  try {
+    localStorage.setItem("gpa_state", JSON.stringify({
+      scale, rows, pg:$("pg").value, ph:$("ph").value, tg:$("tg").value, nh:$("nh").value
+    }));
+  } catch (e) {}
+}
+function load(){
+  try {
+    const s = JSON.parse(localStorage.getItem("gpa_state") || "null");
+    if(!s) return;
+    if(s.scale === 4 || s.scale === 5) scale = s.scale;
+    if(Array.isArray(s.rows)) rows = s.rows;
+    $("pg").value = s.pg || ""; $("ph").value = s.ph || "";
+    $("tg").value = s.tg || ""; $("nh").value = s.nh || "";
+    document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", +x.dataset.scale === scale));
+  } catch (e) {}
+}
+
+/* ---------- عرض المواد ---------- */
 function render(){
   const list = $("list");
-  if(!rows.length){
-    list.innerHTML = '<p class="empty">ما فيه مواد بعد. اضغطي «إضافة مادة».</p>';
-    calc();
-    return;
-  }
+  rows.forEach(r => { if(!(r.grade in SCALES[scale])) r.grade = Object.keys(SCALES[scale])[1]; });
+  if(!rows.length){ list.innerHTML = '<p class="empty">ما فيه مواد بعد. اضغطي «إضافة مادة».</p>'; calc(); return; }
   list.innerHTML = rows.map((r,i) => `
     <div class="row" data-i="${i}">
       <input data-f="name" value="${esc(r.name)}" placeholder="مادة ${i+1}" aria-label="اسم المادة ${i+1}">
@@ -155,6 +197,32 @@ function message(ratio){
   return "كل فصل فرصة جديدة 🌱";
 }
 
+/* ---------- احتفال ---------- */
+let celebrated = false, firstCalc = true;
+function confetti(){
+  if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("fx"), cx = cv.getContext("2d");
+  cv.width = innerWidth; cv.height = innerHeight;
+  const colors = ["#b08d3c", "#d9b765", "#14305c", "#8fb2e8", "#ffffff"];
+  const ps = Array.from({length: 120}, () => ({
+    x: innerWidth / 2, y: innerHeight * 0.35,
+    vx: (Math.random() - 0.5) * 14, vy: Math.random() * -12 - 3,
+    s: Math.random() * 6 + 4, c: colors[Math.floor(Math.random() * colors.length)],
+    r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4
+  }));
+  let frames = 0;
+  (function tick(){
+    cx.clearRect(0, 0, cv.width, cv.height);
+    ps.forEach(p => {
+      p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r);
+      cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6); cx.restore();
+    });
+    if(++frames < 150) requestAnimationFrame(tick); else cx.clearRect(0, 0, cv.width, cv.height);
+  })();
+}
+
+/* ---------- الحساب ---------- */
 function calc(){
   let pts = 0, hrs = 0;
   rows.forEach(r => { pts += SCALES[scale][r.grade] * r.hours; hrs += +r.hours; });
@@ -165,27 +233,41 @@ function calc(){
   $("fg").style.strokeDashoffset = 326.7 * (1 - Math.min(gpa / scale, 1));
   $("msg").textContent = hrs ? message(gpa / scale) : "أضيفي موادك للبدء";
 
+  const high = hrs && gpa / scale >= 0.95;
+  if(high && !celebrated && !firstCalc) confetti();
+  celebrated = !!high; firstCalc = false;
+
   const pg = parseFloat($("pg").value), ph = parseFloat($("ph").value);
+  const prevOk = ph > 0 && pg >= 0 && pg <= scale;
   const line = $("cumLine");
-  if(ph > 0 && pg >= 0 && pg <= scale && hrs){
+  if(prevOk && hrs){
     $("cum").textContent = ((pts + pg * ph) / (hrs + ph)).toFixed(2);
     line.hidden = false;
-  } else {
-    line.hidden = true;
-  }
+  } else { line.hidden = true; }
+
+  const tg = parseFloat($("tg").value), nh = parseFloat($("nh").value);
+  const need = $("need");
+  const baseHrs = (prevOk ? ph : 0) + hrs, basePts = (prevOk ? pg * ph : 0) + pts;
+  if(tg > 0 && nh > 0 && baseHrs > 0){
+    const req = (tg * (baseHrs + nh) - basePts) / nh;
+    let txt;
+    if(tg > scale) txt = "المعدل المطلوب أعلى من " + scale + "، اكتبي رقماً ضمن النظام.";
+    else if(req <= 0) txt = "حققتي هدفك بالفعل 🎯";
+    else if(req > scale) txt = "هدف " + tg + " يحتاج أكثر من " + scale + " في فصل واحد، جربي هدفاً أقرب أو زيدي الساعات.";
+    else txt = "تحتاجين معدلاً فصلياً " + req.toFixed(2) + " من " + scale + " في " + nh + " ساعة.";
+    need.textContent = txt; need.hidden = false;
+  } else { need.hidden = true; }
+  save();
 }
 
 $("list").addEventListener("input", e => {
-  const row = e.target.closest(".row");
-  if(!row) return;
+  const row = e.target.closest(".row"); if(!row) return;
   rows[+row.dataset.i][e.target.dataset.f] = e.target.value;
   calc();
 });
 $("list").addEventListener("click", e => {
-  const b = e.target.closest("[data-del]");
-  if(!b) return;
-  rows.splice(+b.dataset.del, 1);
-  render();
+  const b = e.target.closest("[data-del]"); if(!b) return;
+  rows.splice(+b.dataset.del, 1); render();
 });
 $("add").addEventListener("click", () => {
   rows.push({name:"", grade:Object.keys(SCALES[scale])[1], hours:3});
@@ -198,9 +280,9 @@ document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click"
   document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
   render();
 }));
-$("pg").addEventListener("input", calc);
-$("ph").addEventListener("input", calc);
+["pg", "ph", "tg", "nh"].forEach(id => $(id).addEventListener("input", calc));
+load();
 render();
 </script>
 </body>
-</html>ss
+</html>
